@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Cưới Online</title>
+    <meta name="description" content="Thiệp cưới online - Lời mời, thơ hay, và sổ lời chúc." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Music -->
+    <audio id="bg-music" src="YOUR_MUSIC_URL.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" aria-label="Bật/Tắt nhạc" class="music-toggle" title="Bật/Tắt nhạc">
+      ♫
+    </button>
+
+    <!-- Section 1: Lời mời và tên hai vợ chồng -->
+    <section id="invitation" class="section invitation">
+      <div class="overlay"></div>
+      <div class="container">
+        <h1 class="couple-name animate-on-scroll">
+          <span class="name">Tên Cô Dâu</span>
+          <span class="and">&</span>
+          <span class="name">Tên Chú Rể</span>
+        </h1>
+        <p class="invitation-text animate-on-scroll">
+          Chúng mình rất hân hạnh gửi tới bạn lời mời tham dự ngày trọng đại. Sự hiện diện của bạn là niềm vinh hạnh lớn lao đối với gia đình chúng mình.
+        </p>
+        <div class="hero-photo animate-on-scroll">
+          <!-- Thay link ảnh cưới bên dưới -->
+          <img src="YOUR_WEDDING_PHOTO_URL.jpg" alt="Ảnh cưới" />
+        </div>
+        <div class="scroll-hint">Lướt xuống</div>
+      </div>
+    </section>
+
+    <!-- Section 2: Thơ trượt từ hai bên khi lướt xuống -->
+    <section id="poems" class="section poems">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Những vần thơ ngọt ngào</h2>
+        <div class="verses">
+          <div class="verse from-left animate-on-scroll">
+            Tơ hồng kết chặt duyên trăm năm, tay nắm tay đi trọn tháng năm.
+          </div>
+          <div class="verse from-right animate-on-scroll">
+            Nắng xuân đong đầy lời chúc phúc, trọn nghĩa vẹn tình đến bạc đầu.
+          </div>
+          <div class="verse from-left animate-on-scroll">
+            Hạnh phúc dịu êm như mây trắng, yêu thương đầy ắp tựa trời xanh.
+          </div>
+          <div class="verse from-right animate-on-scroll">
+            Ngày vui kết mộng nên duyên lứa, trọn kiếp bên nhau thắm nghĩa tình.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Xin lời chúc + QR -->
+    <section id="wishes" class="section wishes">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">Gửi lời chúc</h2>
+
+        <p class="subnote animate-on-scroll">
+          Hãy để lại tên và lời chúc dành cho cô dâu chú rể. Những lời chúc sẽ được lưu vào bảng tính online.
+        </p>
+
+        <form id="wish-form" class="wish-form animate-on-scroll">
+          <div class="form-group">
+            <label for="guestName">Tên của bạn</label>
+            <input id="guestName" name="guestName" type="text" placeholder="Ví dụ: Nguyễn Văn A" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Lời chúc</label>
+            <textarea id="message" name="message" rows="4" placeholder="Gửi đôi bạn trẻ những lời chúc tốt đẹp nhất..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn">Gửi lời chúc</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+          <p class="sheet-link">
+            Xem danh sách lời chúc: <a id="sheetLink" href="#" target="_blank" rel="noopener">(sẽ cập nhật sau)</a>
+          </p>
+        </form>
+
+        <img class="qr fixed-corner" src="YOUR_QR_IMAGE_URL.png" alt="QR" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Trân trọng kính mời!</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+  </html>
+
+
+

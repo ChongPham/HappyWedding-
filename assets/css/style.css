@@ -1,0 +1,242 @@
+/* Fonts: Great Vibes (names), Playfair Display (titles), Inter (body) */
+:root {
+  --bg: #fffdf9;
+  --text: #2a2a2a;
+  --muted: #666;
+  --primary: #b67a57; /* warm copper */
+  --primary-contrast: #fffaf4;
+  --accent: #d9a87e;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.container {
+  width: min(1000px, 92%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Music toggle */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 18px;
+}
+.music-toggle.active {
+  background: #1f8a70;
+}
+
+/* Section 1: Invitation */
+.invitation {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 244, 0.8), rgba(255, 255, 255, 0.9)),
+    url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+}
+.invitation .overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.95));
+}
+.couple-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(44px, 9vw, 92px);
+  text-align: center;
+  color: var(--primary);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+.couple-name .and {
+  margin: 0 18px;
+}
+.invitation-text {
+  text-align: center;
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 auto 28px;
+  max-width: 740px;
+}
+.hero-photo {
+  display: flex;
+  justify-content: center;
+}
+.hero-photo img {
+  width: min(680px, 92%);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Section 2: Poems */
+.poems {
+  background: linear-gradient(180deg, #ffffff, #fff5ee);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4.2vw, 44px);
+  text-align: center;
+  margin: 0 0 24px;
+}
+.verses {
+  display: grid;
+  gap: 18px;
+}
+.verse {
+  background: #ffffff;
+  border: 1px solid #f2e9e4;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  font-size: 18px;
+}
+
+/* Slide-in animations on scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.animate-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.verse.from-left {
+  transform: translateX(-50px);
+}
+.verse.from-right {
+  transform: translateX(50px);
+}
+.verse.in-view.from-left,
+.verse.in-view.from-right {
+  transform: translateX(0);
+}
+
+/* Section 3: Wishes */
+.wishes {
+  background: linear-gradient(180deg, #fff5ee, #ffffff);
+}
+.subnote {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 auto 24px;
+  max-width: 700px;
+}
+.wish-form {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #f1ece7;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.form-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+label {
+  font-weight: 600;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e7dfd8;
+  outline: none;
+  font-size: 16px;
+}
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 168, 126, 0.25);
+}
+.btn-primary {
+  appearance: none;
+  border: none;
+  padding: 12px 18px;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-status {
+  min-height: 20px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.sheet-link {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sheet-link a { color: var(--primary); }
+
+.qr.fixed-corner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid #eee3da;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.footer {
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (min-width: 760px) {
+  .verses { gap: 20px; }
+  .verse { font-size: 19px; padding: 18px 20px; }
+}
+
+
+
